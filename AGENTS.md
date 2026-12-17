@@ -1,49 +1,40 @@
-# Repository Purpose
+# Maintaining Pieces
 
-This is a source library of independently adoptable agentic-development
-methodology. It does not install, synchronize, or manage the copies adopted by
-other repositories.
+This repository contains reusable guidance for working with capable software
+engineering agents. Files under `pieces/` are source material. Only this root
+file governs maintenance of the library.
 
-Files under `pieces/` are source material, not active instructions for work in
-this repository. In particular, a piece's `rule.md` is inert here unless this
-root file explicitly adopts the same rule.
+## What belongs here
 
-# Maintenance Rules
+- Ask which decision a capable agent would make differently. Identify the
+  failure prevented or the trade-off made visible.
+- Prefer guidance about outcomes, authority, and evidence. Prescribe a method
+  only when experience shows why it matters. Leave room for other sound
+  approaches.
+- Revisit guidance as models improve. Remove rules whose benefit no longer
+  justifies the interruption, effort, or loss of discretion they introduce.
+- Generalize from real work. Each piece must make sense without knowing the
+  original project, a particular agent runtime, or any other piece. Make
+  examples and evaluation cases self-contained.
 
-- Write reusable source material in English. Do not maintain parallel
-  translations.
-- Treat `pieces/<name>/` as the adoption boundary and `README.md` as its only
-  required entry point.
-- Add `rule.md`, `SKILL.md`, `references/`, or `evals/` only when that payload
-  has a concrete role. Do not create empty scaffolding.
-- Keep roles distinct: README explains adoption and relationships, rules hold
-  persistent project policy, skills hold task-triggered workflows, and
-  references are non-normative supporting material. A self-contained skill may
-  repeat a critical authority or safety boundary, but not an entire rule by
-  default.
-- Make each piece independently understandable and useful. Describe optional
-  combinations in prose; do not introduce dependency metadata without a real
-  machine consumer.
-- Assume capable agents. Preserve guidance that changes decisions, protects a
-  non-obvious invariant, or prevents a demonstrated failure; remove generic
-  advice and speculative completeness.
-- Adapt lessons from source projects into project-neutral rules. Do not retain
-  private paths, repository-specific commands, local artifact names, or
-  unexplained vocabulary.
-- Improve the narrowest relevant piece when real usage supplies new evidence.
-  Do not append a universal rule for every isolated failure.
-- Do not add manifests, installers, synchronization machinery, generated
-  catalogs, or a tool project until a concrete repeated need justifies them.
-- Use Git history for evolution. The main branch is the current recommendation;
-  no compatibility work is required for material copied into other projects.
+## Structure
 
-# Validation
+- Write in English. Keep the catalog in [README.md](README.md) current.
+- Use `pieces/<name>/README.md` to explain when and how to adopt the piece.
+  Personal instructions, shared project rules, and optional skills can have
+  different audiences.
+- Put standing policy in `rule.md` and task-specific guidance in `SKILL.md`.
+  Each should work on its own once adopted. Keep the README focused on
+  adoption and avoid repeating the guidance.
+- Add `references/` or `evals/` only for concrete needs. Keep installation,
+  synchronization, and management of adopted copies outside this library.
+  Use Git history for retired material.
 
-For every change:
+## Validation
 
-- review the affected piece as a whole for duplicated or conflicting guidance;
-- check links and ensure referenced files are discoverable from their caller;
-- run `git diff --check`;
-- validate every added or changed `SKILL.md` with the available skill validator;
-- test behavior rather than fixed wording when a meaningful evaluation is
-  warranted.
+- Read each affected piece as a whole and check for conflicting guidance.
+- Check local links and discoverability from the catalog through each README.
+- Run `git diff --check` and validate every added or changed `SKILL.md` with
+  the available skill validator.
+- When testing a decision, assess behavior on a realistic case. Accept
+  different wording and solutions that satisfy the same obligations.
